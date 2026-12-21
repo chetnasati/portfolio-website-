@@ -7,7 +7,7 @@
   <meta name="description" content="Portfolio of Chetna Sati, Graphic & Web Designer specializing in brand identities, visual collateral, UI/UX, and motion visuals.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
   <!-- MOBILE FLOATING SEGMENTED TOGGLE BUTTON (ABOUT / WORK) -->
@@ -156,61 +156,91 @@
 
         <!-- COLUMN 1 -->
         <div class="gallery-column">
-          <!-- Project 1: Adventures Overland -->
-          <div class="gallery-item portrait-card" data-project="p1">
+          <!-- Project 6: Gran Turismo Events -->
+          <div class="gallery-item granturismo-card" data-project="p6">
             <div class="img-container">
-              <img src="assets/images/portrait.jpg" alt="Adventures Overland" loading="lazy">
+              <!-- Default State: Clean White Card with Centered Gran Turismo Logo -->
+              <div class="gt-default-cover" aria-hidden="true">
+                <img src="assets/logos/granturismo-logo.png" alt="Gran Turismo Events" class="gt-default-logo">
+              </div>
+
+              <!-- Hover State: Live Hero Section Preview with Autoplaying Video -->
+              <div class="gt-cover-preview" aria-label="Gran Turismo Events — Hero Video Preview">
+                <div class="gt-mini-header">
+                  <div class="gt-mini-nav gt-mini-nav-left">
+                    <span>Events</span>
+                    <span>Experiences</span>
+                    <span class="gt-mini-shoppe">Le Shoppe <em class="gt-mini-badge">NEW</em></span>
+                  </div>
+                  <div class="gt-mini-logo-wrap">
+                    <img src="assets/logos/granturismo-logo.png" alt="Gran Turismo Events" class="gt-mini-logo">
+                  </div>
+                  <div class="gt-mini-nav gt-mini-nav-right">
+                    <span>About Us</span>
+                    <span>Journal</span>
+                    <span>Contact</span>
+                    <span class="gt-mini-enquire">ENQUIRE</span>
+                  </div>
+                </div>
+                <div class="gt-mini-hero">
+                  <video class="gt-mini-video" autoplay loop muted playsinline preload="auto" poster="assets/images/granturismo_hero.png">
+                    <source src="https://s3.us-east-1.amazonaws.com/www.huntermoss.com/videos/hm-home-banner-video-2025.mp4" type="video/mp4">
+                  </video>
+                  <div class="gt-mini-scrim"></div>
+                  <div class="gt-mini-content">
+                    <h4 class="gt-mini-title">The Art of Driving.</h4>
+                    <p class="gt-mini-subtitle">Exceptional roads. Iconic circuits. Extraordinary experiences.</p>
+                    <div class="gt-mini-ctas">
+                      <span class="gt-mini-btn gt-mini-btn-red">EXPLORE EVENTS</span>
+                      <span class="gt-mini-btn gt-mini-btn-white">EXPLORE EXPERIENCES</span>
+                    </div>
+                  </div>
+                  <div class="gt-mini-discover">
+                    <span>DISCOVER</span>
+                    <span aria-hidden="true">↓</span>
+                  </div>
+                </div>
+              </div>
             </div>
             <div class="item-overlay">
-              <span class="item-title">Adventures Overland</span>
-              <span class="item-tag">Creative Direction</span>
+              <span class="item-title">Gran Turismo Events</span>
+              <span class="item-tag">UI/UX Website Design</span>
             </div>
           </div>
 
-          <!-- Project 3: Intugine Brand Identity -->
-          <div class="gallery-item architecture-card" data-project="p3">
+          <!-- Project 8: Tissue Box Packaging -->
+          <div class="gallery-item tissue-card" data-project="p8">
             <div class="img-container">
-              <img src="assets/images/architecture.jpg" alt="Intugine Brand Identity" loading="lazy">
+              <img src="assets/images/tissue-box/aqua_ballerina.png" alt="Tissue Box Packaging — Aqua Ballerina Edition" loading="lazy">
             </div>
             <div class="item-overlay">
-              <span class="item-title">Intugine Brand Identity</span>
-              <span class="item-tag">Motion & Identity</span>
+              <span class="item-title">Tissue Box Packaging</span>
+              <span class="item-tag">Packaging Design</span>
             </div>
           </div>
         </div>
 
         <!-- COLUMN 2 -->
         <div class="gallery-column">
-          <!-- Project 2: Songdew Branding -->
-          <div class="gallery-item vase-card" data-project="p2">
+          <!-- Project 7: Vizara Brochure -->
+          <div class="gallery-item vizara-card" data-project="p7">
             <div class="img-container">
-              <img src="assets/images/vase.jpg" alt="Songdew Branding" loading="lazy">
+              <img src="assets/images/vizara/mockup7.jpg" alt="Vizara Tri-Fold Brochure" loading="lazy">
             </div>
             <div class="item-overlay">
-              <span class="item-title">Songdew Branding</span>
-              <span class="item-tag">UI/UX & Branding</span>
+              <span class="item-title">Vizara Brochure</span>
+              <span class="item-tag">Print & Editorial Design</span>
             </div>
           </div>
 
-          <!-- Project 4: Trezi Campaigns -->
-          <div class="gallery-item motion-card" data-project="p4">
+          <!-- Project 9: Mojo Pet Food -->
+          <div class="gallery-item mojo-card" data-project="p9">
             <div class="img-container">
-              <img src="assets/images/motion.jpg" alt="Trezi Campaigns" loading="lazy">
+              <img src="assets/images/mojo/mojo_09.webp" alt="Mojo Pet Food — Treats Bar Packaging" loading="lazy">
             </div>
             <div class="item-overlay">
-              <span class="item-title">Trezi Campaigns</span>
-              <span class="item-tag">Video & Social Ads</span>
-            </div>
-          </div>
-
-          <!-- Project 5: AI & Visual Asset Exploration -->
-          <div class="gallery-item sculpture-card" data-project="p5">
-            <div class="img-container">
-              <img src="assets/images/sculpture.jpg" alt="AI & Visual Asset Exploration" loading="lazy">
-            </div>
-            <div class="item-overlay">
-              <span class="item-title">AI & Visual Asset Exploration</span>
-              <span class="item-tag">AI Visuals</span>
+              <span class="item-title">Mojo Pet Food</span>
+              <span class="item-tag">Brand Identity & Packaging</span>
             </div>
           </div>
         </div>
