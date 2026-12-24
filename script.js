@@ -133,6 +133,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const projectPhoneLink = document.getElementById('projectPhoneLink');
   const projectMediaGrid = document.getElementById('projectMediaGrid');
   const scrollTopBtn = document.getElementById('scrollTopBtn');
+  const projectViewMoreBtn = document.getElementById('projectViewMoreBtn');
+  const projectViewMoreText = document.getElementById('projectViewMoreText');
+  const projectExtraInfo = document.getElementById('projectExtraInfo');
   let embedResizeObserver = null;
 
   /**
@@ -285,10 +288,15 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // Reset Scroll Position
+    // Reset Scroll Position & Mobile Extra Info State
     if (projectSidebar) projectSidebar.scrollTop = 0;
     const galleryPanel = document.querySelector('.project-gallery-panel');
     if (galleryPanel) galleryPanel.scrollTop = 0;
+    if (projectExtraInfo && projectViewMoreBtn) {
+      projectExtraInfo.classList.remove('expanded');
+      projectViewMoreBtn.setAttribute('aria-expanded', 'false');
+      if (projectViewMoreText) projectViewMoreText.textContent = 'View more';
+    }
 
     // Move snow canvas inside overlay behind project cards
     const snowCanvasEl = document.getElementById('snowCanvas');
@@ -394,20 +402,24 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Mobile View More / View Less Toggle for Extra Sidebar Info
-  const mobileViewMoreBtn = document.getElementById('mobileViewMoreBtn');
-  const mobileViewMoreText = document.getElementById('mobileViewMoreText');
-  const sidebarExtraInfo = document.getElementById('sidebarExtraInfo');
-
-  if (mobileViewMoreBtn && sidebarExtraInfo) {
-    mobileViewMoreBtn.addEventListener('click', () => {
-      const isExpanded = sidebarExtraInfo.classList.toggle('expanded');
-      mobileViewMoreBtn.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
-      if (mobileViewMoreText) {
-        mobileViewMoreText.textContent = isExpanded ? 'View less' : 'View more';
+  // Mobile View More / View Less Toggle for Extra Sidebar & Project Info
+  function bindViewMoreToggle(btn, textEl, panel) {
+    if (!btn || !panel) return;
+    btn.addEventListener('click', () => {
+      const isExpanded = panel.classList.toggle('expanded');
+      btn.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+      if (textEl) {
+        textEl.textContent = isExpanded ? 'View less' : 'View more';
       }
     });
   }
+
+  bindViewMoreToggle(
+    document.getElementById('mobileViewMoreBtn'),
+    document.getElementById('mobileViewMoreText'),
+    document.getElementById('sidebarExtraInfo')
+  );
+  bindViewMoreToggle(projectViewMoreBtn, projectViewMoreText, projectExtraInfo);
 
   // Mobile Floating Segmented Toggle (About / Work)
   const tabAbout = document.getElementById('tabAbout');
@@ -461,6 +473,10 @@ function initSnowfall() {
 
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
+
+  const bankCanvas = document.getElementById('snowbankCanvas');
+  const bankCtx = bankCanvas ? bankCanvas.getContext('2d') : null;
+  const BANK_HEIGHT = 60;
 
   const STEP = 4;
   const MAX_DRIFT = 34;
@@ -528,34 +544,41 @@ function initSnowfall() {
   function drawSnowbank() {
     if (cols < 2) return;
 
-    ctx.save();
-    ctx.shadowBlur = 8;
-    ctx.shadowColor = 'rgba(255, 255, 255, 0.35)';
+    const targetCtx = bankCtx || ctx;
+    const baseBottom = bankCtx ? BANK_HEIGHT : height;
 
-    ctx.beginPath();
-    ctx.moveTo(0, height);
-    ctx.lineTo(0, height - drift[0]);
+    if (bankCtx) {
+      bankCtx.clearRect(0, 0, width, BANK_HEIGHT);
+    }
+
+    targetCtx.save();
+    targetCtx.shadowBlur = 8;
+    targetCtx.shadowColor = 'rgba(255, 255, 255, 0.35)';
+
+    targetCtx.beginPath();
+    targetCtx.moveTo(0, baseBottom);
+    targetCtx.lineTo(0, baseBottom - drift[0]);
 
     for (let i = 1; i < cols - 1; i++) {
       const x1 = i * STEP;
-      const y1 = height - drift[i];
+      const y1 = baseBottom - drift[i];
       const x2 = (i + 1) * STEP;
-      const y2 = height - drift[i + 1];
+      const y2 = baseBottom - drift[i + 1];
       const midX = (x1 + x2) * 0.5;
       const midY = (y1 + y2) * 0.5;
-      ctx.quadraticCurveTo(x1, y1, midX, midY);
+      targetCtx.quadraticCurveTo(x1, y1, midX, midY);
     }
 
-    ctx.lineTo(width, height - drift[cols - 1]);
-    ctx.lineTo(width, height);
-    ctx.closePath();
+    targetCtx.lineTo(width, baseBottom - drift[cols - 1]);
+    targetCtx.lineTo(width, baseBottom);
+    targetCtx.closePath();
 
-    const grad = ctx.createLinearGradient(0, height - MAX_DRIFT, 0, height);
-    grad.addColorStop(0, 'rgba(255, 255, 255, 0.92)');
-    grad.addColorStop(1, 'rgba(218, 228, 242, 0.86)');
-    ctx.fillStyle = grad;
-    ctx.fill();
-    ctx.restore();
+    const grad = targetCtx.createLinearGradient(0, baseBottom - MAX_DRIFT, 0, baseBottom);
+    grad.addColorStop(0, 'rgba(255, 255, 255, 0.94)');
+    grad.addColorStop(1, 'rgba(218, 228, 242, 0.9)');
+    targetCtx.fillStyle = grad;
+    targetCtx.fill();
+    targetCtx.restore();
   }
 
   function resize() {
@@ -565,6 +588,12 @@ function initSnowfall() {
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    if (bankCanvas && bankCtx) {
+      bankCanvas.width = Math.floor(width * dpr);
+      bankCanvas.height = Math.floor(BANK_HEIGHT * dpr);
+      bankCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
 
     initDrift();
 

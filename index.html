@@ -89,39 +89,6 @@
         </div>
       </div>
 
-      <div class="divider"></div>
-
-      <!-- ABOUT ME SECTION -->
-      <div class="section-block">
-        <h3 class="section-title-ref">About me.</h3>
-        <p class="about-text">
-          I'm Chetna Sati, a graphic & web designer with 3+ years of experience crafting thoughtful, visually driven digital experiences.
-        </p>
-        
-        <div class="stats-list-ref">
-          <div class="stat-row-ref">
-            <span class="stat-num-ref">3+</span>
-            <span class="stat-dot-ref">•</span>
-            <span class="stat-label-ref">Years of experience</span>
-          </div>
-          <div class="stat-row-ref">
-            <span class="stat-num-ref">BFA</span>
-            <span class="stat-dot-ref">•</span>
-            <span class="stat-label-ref">Degree in Fine Arts</span>
-          </div>
-          <div class="stat-row-ref">
-            <span class="stat-num-ref">4+</span>
-            <span class="stat-dot-ref">•</span>
-            <span class="stat-label-ref">Brand & Agency roles</span>
-          </div>
-          <div class="stat-row-ref">
-            <span class="stat-num-ref">100%</span>
-            <span class="stat-dot-ref">•</span>
-            <span class="stat-label-ref">Client satisfaction rate</span>
-          </div>
-        </div>
-      </div>
-
       <div class="divider mobile-extra-divider"></div>
 
       <!-- MOBILE VIEW MORE TOGGLE (VISIBLE ON <= 1024px) -->
@@ -132,8 +99,41 @@
         </svg>
       </button>
 
-      <!-- EXTRA INFO (COLLAPSED BY DEFAULT ON MOBILE SO PROJECTS SHOW AFTER 2 SECTIONS) -->
+      <!-- EXTRA INFO (COLLAPSED BY DEFAULT ON MOBILE SO PROJECTS SHOW RIGHT AWAY) -->
       <div class="sidebar-extra-info" id="sidebarExtraInfo">
+        <!-- ABOUT ME SECTION -->
+        <div class="section-block">
+          <h3 class="section-title-ref">About me.</h3>
+          <p class="about-text">
+            I'm Chetna Sati, a graphic & web designer with 3+ years of experience crafting thoughtful, visually driven digital experiences.
+          </p>
+          
+          <div class="stats-list-ref">
+            <div class="stat-row-ref">
+              <span class="stat-num-ref">3+</span>
+              <span class="stat-dot-ref">•</span>
+              <span class="stat-label-ref">Years of experience</span>
+            </div>
+            <div class="stat-row-ref">
+              <span class="stat-num-ref">BFA</span>
+              <span class="stat-dot-ref">•</span>
+              <span class="stat-label-ref">Degree in Fine Arts</span>
+            </div>
+            <div class="stat-row-ref">
+              <span class="stat-num-ref">4+</span>
+              <span class="stat-dot-ref">•</span>
+              <span class="stat-label-ref">Brand & Agency roles</span>
+            </div>
+            <div class="stat-row-ref">
+              <span class="stat-num-ref">100%</span>
+              <span class="stat-dot-ref">•</span>
+              <span class="stat-label-ref">Client satisfaction rate</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
         <!-- SERVICES & EXPERTISE SECTION -->
         <div class="section-block">
           <h3 class="section-title">Services & Expertise</h3>
@@ -307,78 +307,89 @@
           <a id="projectLiveBtn" href="#" target="_blank" rel="noopener noreferrer" class="project-live-btn">Live preview</a>
         </div>
 
-        <!-- METADATA LIST -->
-        <div class="project-meta-list">
-          <div class="meta-row">
-            <span class="meta-label">Year</span>
-            <span class="meta-val" id="projectYear">2023</span>
-          </div>
-          <div class="meta-row">
-            <span class="meta-label">Scope</span>
-            <span class="meta-val" id="projectScope">Graphic Design</span>
-          </div>
-          <div class="meta-row">
-            <span class="meta-label">Client</span>
-            <span class="meta-val" id="projectClient">Pulse Agency</span>
-          </div>
-          <div class="meta-row">
-            <span class="meta-label">Duration</span>
-            <span class="meta-val" id="projectDuration">6 weeks</span>
-          </div>
-        </div>
+        <!-- MOBILE VIEW MORE TOGGLE FOR PROJECT SIDEBAR -->
+        <button type="button" class="mobile-view-more-btn project-view-more-btn" id="projectViewMoreBtn" aria-expanded="false" aria-controls="projectExtraInfo">
+          <span id="projectViewMoreText">View more</span>
+          <svg class="view-more-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
 
-        <div class="project-divider"></div>
+        <!-- REST OF PROJECT INFO (COLLAPSED BY DEFAULT ON MOBILE) -->
+        <div class="project-extra-info" id="projectExtraInfo">
+          <!-- METADATA LIST -->
+          <div class="project-meta-list">
+            <div class="meta-row">
+              <span class="meta-label">Year</span>
+              <span class="meta-val" id="projectYear">2023</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Scope</span>
+              <span class="meta-val" id="projectScope">Graphic Design</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Client</span>
+              <span class="meta-val" id="projectClient">Pulse Agency</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Duration</span>
+              <span class="meta-val" id="projectDuration">6 weeks</span>
+            </div>
+          </div>
 
-        <!-- OVERVIEW, CHALLENGE & SOLUTION -->
-        <div class="project-body-text">
-          <p class="project-summary-para" id="projectSummaryPara">
-            Campaign graphics created to support multiple marketing initiatives for different clients.
-          </p>
+          <div class="project-divider"></div>
 
-          <div class="project-block">
-            <h3 class="block-heading">Challenge</h3>
-            <p class="block-text" id="projectChallenge">
-              Each campaign required unique visuals while maintaining a recognizable style.
+          <!-- OVERVIEW, CHALLENGE & SOLUTION -->
+          <div class="project-body-text">
+            <p class="project-summary-para" id="projectSummaryPara">
+              Campaign graphics created to support multiple marketing initiatives for different clients.
             </p>
+
+            <div class="project-block">
+              <h3 class="block-heading">Challenge</h3>
+              <p class="block-text" id="projectChallenge">
+                Each campaign required unique visuals while maintaining a recognizable style.
+              </p>
+            </div>
+
+            <div class="project-block">
+              <h3 class="block-heading">Solution</h3>
+              <p class="block-text" id="projectSolution">
+                Built modular design assets that could be easily adapted without losing visual consistency.
+              </p>
+            </div>
           </div>
 
-          <div class="project-block">
-            <h3 class="block-heading">Solution</h3>
-            <p class="block-text" id="projectSolution">
-              Built modular design assets that could be easily adapted without losing visual consistency.
-            </p>
-          </div>
-        </div>
+          <div class="project-divider"></div>
 
-        <div class="project-divider"></div>
+          <!-- REACH OUT SECTION -->
+          <div class="project-reachout">
+            <h3 class="block-heading">Reach out</h3>
+            <p class="reachout-subtext">Let's work together to bring your ideas to life.</p>
+            <div class="reachout-contacts">
+              <a href="mailto:chetnasati7@gmail.com" class="reachout-link" id="projectEmailLink">chetnasati7@gmail.com</a>
+              <a href="tel:+919870638241" class="reachout-link" id="projectPhoneLink">+91 9870638241</a>
+            </div>
+            <div class="reachout-socials">
+              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">Twitter/X</a>
+              <a href="https://www.linkedin.com/in/chetna-sati" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+          </div>
 
-        <!-- REACH OUT SECTION -->
-        <div class="project-reachout">
-          <h3 class="block-heading">Reach out</h3>
-          <p class="reachout-subtext">Let's work together to bring your ideas to life.</p>
-          <div class="reachout-contacts">
-            <a href="mailto:chetnasati7@gmail.com" class="reachout-link" id="projectEmailLink">chetnasati7@gmail.com</a>
-            <a href="tel:+919870638241" class="reachout-link" id="projectPhoneLink">+91 9870638241</a>
+          <!-- SIDEBAR FOOTER & SCROLL TOP BUTTON -->
+          <div class="project-sidebar-footer">
+            <div class="footer-left">
+              <span>Designed for Chetna Sati</span>
+              <span class="copyright-sub">© <span id="projectYearFoot">2026</span> All rights reserved</span>
+            </div>
+            <button class="scroll-top-btn" id="scrollTopBtn" title="Scroll sidebar to top" aria-label="Scroll to top">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+              </svg>
+            </button>
           </div>
-          <div class="reachout-socials">
-            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">Twitter/X</a>
-            <a href="https://www.linkedin.com/in/chetna-sati" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
-          </div>
-        </div>
-
-        <!-- SIDEBAR FOOTER & SCROLL TOP BUTTON -->
-        <div class="project-sidebar-footer">
-          <div class="footer-left">
-            <span>Designed for Chetna Sati</span>
-            <span class="copyright-sub">© <span id="projectYearFoot">2026</span> All rights reserved</span>
-          </div>
-          <button class="scroll-top-btn" id="scrollTopBtn" title="Scroll sidebar to top" aria-label="Scroll to top">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="12" y1="19" x2="12" y2="5"></line>
-              <polyline points="5 12 12 5 19 12"></polyline>
-            </svg>
-          </button>
         </div>
 
       </aside>
@@ -398,8 +409,9 @@
     <span id="toastMsg">Copied!</span>
   </div>
 
-  <!-- AMBIENT SNOWFALL OVERLAY -->
+  <!-- AMBIENT SNOWFALL OVERLAY (BEHIND PROJECTS) & COLLECTED SNOWBANK (ON TOP) -->
   <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="snowbankCanvas" class="snowbank-canvas" aria-hidden="true"></canvas>
 
   <!-- SUBTLE BACKGROUND JINGLE BELLS MUSIC TOGGLE -->
   <audio id="bgMusicAudio" src="assets/audio/jingle-bells.mp3" autoplay loop preload="auto"></audio>
