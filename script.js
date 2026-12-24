@@ -394,6 +394,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // Mobile View More / View Less Toggle for Extra Sidebar Info
+  const mobileViewMoreBtn = document.getElementById('mobileViewMoreBtn');
+  const mobileViewMoreText = document.getElementById('mobileViewMoreText');
+  const sidebarExtraInfo = document.getElementById('sidebarExtraInfo');
+
+  if (mobileViewMoreBtn && sidebarExtraInfo) {
+    mobileViewMoreBtn.addEventListener('click', () => {
+      const isExpanded = sidebarExtraInfo.classList.toggle('expanded');
+      mobileViewMoreBtn.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+      if (mobileViewMoreText) {
+        mobileViewMoreText.textContent = isExpanded ? 'View less' : 'View more';
+      }
+    });
+  }
+
   // Mobile Floating Segmented Toggle (About / Work)
   const tabAbout = document.getElementById('tabAbout');
   const tabWork = document.getElementById('tabWork');

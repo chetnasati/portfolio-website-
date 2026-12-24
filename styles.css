@@ -465,6 +465,16 @@ body {
   color: var(--text-muted);
 }
 
+/* MOBILE VIEW MORE BUTTON (HIDDEN ON DESKTOP) */
+.mobile-view-more-btn {
+  display: none;
+}
+
+.sidebar-extra-info {
+  display: flex;
+  flex-direction: column;
+}
+
 /* RIGHT GALLERY CONTAINER */
 .gallery-container {
   flex: 1;
@@ -1015,6 +1025,51 @@ body {
     border-bottom: 1px solid var(--border-color);
   }
 
+  .mobile-extra-divider {
+    display: none;
+  }
+
+  .mobile-view-more-btn {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 0.45rem;
+    margin-top: 1.35rem;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #e4e4e7;
+    padding: 0.45rem 1rem;
+    border-radius: 9999px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .mobile-view-more-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+  }
+
+  .mobile-view-more-btn .view-more-chevron {
+    transition: transform 0.25s ease;
+  }
+
+  .mobile-view-more-btn[aria-expanded="true"] .view-more-chevron {
+    transform: rotate(180deg);
+  }
+
+  .sidebar-extra-info {
+    display: none;
+    margin-top: 1.5rem;
+  }
+
+  .sidebar-extra-info.expanded {
+    display: flex;
+  }
+
   .gallery-grid {
     grid-template-columns: 1fr;
   }
@@ -1563,7 +1618,12 @@ body {
 /* RESPONSIVE LAYOUT FOR PROJECT PAGE OVERLAY & SIDEBAR */
 @media (max-width: 1024px) {
   .sidebar {
-    padding-top: 5.8rem;
+    padding-top: 5.5rem;
+    padding-bottom: 1.6rem;
+  }
+
+  .sidebar .divider {
+    margin: 1.25rem 0;
   }
 
   .project-page-overlay {
