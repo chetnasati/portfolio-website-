@@ -798,11 +798,17 @@ function initBackgroundMusic() {
 
   function updateToggleUI() {
     if (!toggleBtn) return;
-    const isOn = !userMuted;
-    toggleBtn.classList.toggle('playing', isOn);
-    toggleBtn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+    const active = isPlaying && !audio.paused;
+    toggleBtn.classList.toggle('playing', active);
+    toggleBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
     if (labelEl) {
-      labelEl.textContent = isOn ? 'Jingle Bells · On' : 'Jingle Bells · Off';
+      if (active) {
+        labelEl.textContent = 'Jingle Bells · On';
+      } else if (userMuted) {
+        labelEl.textContent = 'Jingle Bells · Off';
+      } else {
+        labelEl.textContent = 'Play Jingle Bells';
+      }
     }
   }
 
@@ -847,12 +853,11 @@ function initBackgroundMusic() {
   if (toggleBtn) {
     toggleBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      if (!userMuted) {
+      if (isPlaying && !audio.paused) {
         userMuted = true;
         stopMusic();
       } else {
         userMuted = false;
-        updateToggleUI();
         startMusic();
       }
     });
@@ -878,6 +883,18 @@ function initBackgroundMusic() {
       startMusic();
     }
   });
+
+  window.addEventListener('load', () => {
+    if (!userMuted && audio.paused) {
+      startMusic();
+    }
+  }, { once: true });
+
+  audio.addEventListener('canplay', () => {
+    if (!userMuted && audio.paused) {
+      startMusic();
+    }
+  }, { once: true });
 
   startMusic();
   updateToggleUI();
