@@ -290,6 +290,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const galleryPanel = document.querySelector('.project-gallery-panel');
     if (galleryPanel) galleryPanel.scrollTop = 0;
 
+    // Move snow canvas inside overlay behind project cards
+    const snowCanvasEl = document.getElementById('snowCanvas');
+    if (snowCanvasEl && projectPageOverlay && snowCanvasEl.parentElement !== projectPageOverlay) {
+      projectPageOverlay.prepend(snowCanvasEl);
+    }
+
     // Show Overlay
     if (projectPageOverlay) {
       projectPageOverlay.classList.add('active');
@@ -320,13 +326,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Unload embedded live preview after close transition so video stops cleanly
     setTimeout(() => {
-      if (projectPageOverlay && !projectPageOverlay.classList.contains('active') && projectMediaGrid) {
-        if (embedResizeObserver) {
-          embedResizeObserver.disconnect();
-          embedResizeObserver = null;
+      if (projectPageOverlay && !projectPageOverlay.classList.contains('active')) {
+        const snowCanvasEl = document.getElementById('snowCanvas');
+        if (snowCanvasEl && snowCanvasEl.parentElement === projectPageOverlay) {
+          document.body.appendChild(snowCanvasEl);
         }
-        if (projectMediaGrid.classList.contains('single-card-mode')) {
-          projectMediaGrid.innerHTML = '';
+        if (projectMediaGrid) {
+          if (embedResizeObserver) {
+            embedResizeObserver.disconnect();
+            embedResizeObserver = null;
+          }
+          if (projectMediaGrid.classList.contains('single-card-mode')) {
+            projectMediaGrid.innerHTML = '';
+          }
         }
       }
     }, 380);
@@ -415,7 +427,461 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }, { passive: true });
   }
+
+  initSnowfall();
+  initHoverSounds();
+  initClickSound();
+  initBackgroundMusic();
 });
+
+/**
+ * Ambient gentle snowfall overlay with bottom snowbank accumulation
+ */
+function initSnowfall() {
+  const canvas = document.getElementById('snowCanvas');
+  if (!canvas) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const STEP = 4;
+  const MAX_DRIFT = 34;
+  let width = 0;
+  let height = 0;
+  let cols = 0;
+  let drift = [];
+  let flakes = [];
+  let animationId = null;
+
+  function createFlake(startTop = false) {
+    const depth = Math.random();
+    return {
+      x: Math.random() * width,
+      y: startTop ? -10 - Math.random() * 40 : Math.random() * height,
+      radius: 0.9 + depth * 2.2,
+      speedY: 0.4 + depth * 0.9,
+      swayAmp: 0.2 + Math.random() * 0.45,
+      swayFreq: 0.008 + Math.random() * 0.015,
+      phase: Math.random() * Math.PI * 2,
+      opacity: 0.25 + depth * 0.5
+    };
+  }
+
+  function initDrift() {
+    cols = Math.ceil(width / STEP) + 2;
+    drift = new Array(cols);
+    for (let i = 0; i < cols; i++) {
+      // Soft starter snowdrift along the bottom edge that grows as flakes land
+      const x = i * STEP;
+      drift[i] = 7 + Math.sin(x * 0.01) * 2.4 + Math.cos(x * 0.026) * 1.3;
+    }
+  }
+
+  function getDriftAt(x) {
+    const idx = Math.max(0, Math.min(cols - 1, Math.round(x / STEP)));
+    return drift[idx] || 0;
+  }
+
+  function addSnowAt(x, amount) {
+    const center = Math.max(0, Math.min(cols - 1, Math.round(x / STEP)));
+    const spread = 5;
+    for (let offset = -spread; offset <= spread; offset++) {
+      const idx = center + offset;
+      if (idx < 0 || idx >= cols) continue;
+      const weight = Math.exp(-(offset * offset) / 7);
+      drift[idx] = Math.min(MAX_DRIFT, drift[idx] + amount * weight);
+    }
+  }
+
+  function smoothDrift() {
+    const maxStepDiff = 0.65;
+    for (let pass = 0; pass < 2; pass++) {
+      for (let i = 0; i < cols - 1; i++) {
+        const diff = drift[i] - drift[i + 1];
+        if (Math.abs(diff) > maxStepDiff) {
+          const transfer = (diff - Math.sign(diff) * maxStepDiff) * 0.35;
+          drift[i] -= transfer;
+          drift[i + 1] += transfer;
+        }
+      }
+    }
+  }
+
+  function drawSnowbank() {
+    if (cols < 2) return;
+
+    ctx.save();
+    ctx.shadowBlur = 8;
+    ctx.shadowColor = 'rgba(255, 255, 255, 0.35)';
+
+    ctx.beginPath();
+    ctx.moveTo(0, height);
+    ctx.lineTo(0, height - drift[0]);
+
+    for (let i = 1; i < cols - 1; i++) {
+      const x1 = i * STEP;
+      const y1 = height - drift[i];
+      const x2 = (i + 1) * STEP;
+      const y2 = height - drift[i + 1];
+      const midX = (x1 + x2) * 0.5;
+      const midY = (y1 + y2) * 0.5;
+      ctx.quadraticCurveTo(x1, y1, midX, midY);
+    }
+
+    ctx.lineTo(width, height - drift[cols - 1]);
+    ctx.lineTo(width, height);
+    ctx.closePath();
+
+    const grad = ctx.createLinearGradient(0, height - MAX_DRIFT, 0, height);
+    grad.addColorStop(0, 'rgba(255, 255, 255, 0.92)');
+    grad.addColorStop(1, 'rgba(218, 228, 242, 0.86)');
+    ctx.fillStyle = grad;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    initDrift();
+
+    const targetCount = Math.min(80, Math.max(32, Math.floor(width / 20)));
+    while (flakes.length < targetCount) {
+      flakes.push(createFlake(false));
+    }
+    if (flakes.length > targetCount) {
+      flakes.length = targetCount;
+    }
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, width, height);
+
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      f.phase += f.swayFreq;
+      f.y += f.speedY;
+      f.x += Math.sin(f.phase) * f.swayAmp;
+
+      if (f.x > width + 10) f.x = -10;
+      if (f.x < -10) f.x = width + 10;
+
+      const surfaceY = height - getDriftAt(f.x);
+      if (f.y + f.radius >= surfaceY) {
+        addSnowAt(f.x, f.radius * 0.9);
+        flakes[i] = createFlake(true);
+        continue;
+      }
+
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+      ctx.shadowColor = 'rgba(200, 225, 255, 0.35)';
+      ctx.shadowBlur = f.radius * 2;
+      ctx.fill();
+    }
+
+    smoothDrift();
+    drawSnowbank();
+
+    animationId = requestAnimationFrame(render);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && animationId) {
+      cancelAnimationFrame(animationId);
+      animationId = null;
+    } else if (!document.hidden && !animationId) {
+      animationId = requestAnimationFrame(render);
+    }
+  });
+
+  window.addEventListener('resize', resize, { passive: true });
+  resize();
+  animationId = requestAnimationFrame(render);
+}
+
+/**
+ * Shared Web Audio API context unlocked cleanly on first user interaction
+ */
+const sharedAudioState = {
+  ctx: null,
+  unlocked: false
+};
+
+function getSharedAudioContext() {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return null;
+
+  if (!sharedAudioState.ctx) {
+    sharedAudioState.ctx = new AudioCtx();
+  }
+  if (sharedAudioState.ctx.state === 'suspended') {
+    sharedAudioState.ctx.resume().catch(() => {});
+  }
+  return sharedAudioState.ctx;
+}
+
+/**
+ * Subtle Web Audio API hover sound effects for project cards and UI controls
+ */
+function initHoverSounds() {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return;
+
+  let lastPlayedAt = 0;
+  let activeHoverEl = null;
+
+  // Unlock Web Audio cleanly on first user interaction
+  const unlock = () => {
+    const ctx = getSharedAudioContext();
+    if (ctx && ctx.state === 'running') {
+      sharedAudioState.unlocked = true;
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('keydown', unlock);
+      window.removeEventListener('touchstart', unlock);
+    }
+  };
+  window.addEventListener('pointerdown', unlock, { passive: true });
+  window.addEventListener('keydown', unlock, { passive: true });
+  window.addEventListener('touchstart', unlock, { passive: true });
+
+  function playTone(type) {
+    const nowMs = performance.now();
+    if (nowMs - lastPlayedAt < 65) return;
+
+    const ctx = getSharedAudioContext();
+    if (!ctx || ctx.state !== 'running') return;
+    lastPlayedAt = nowMs;
+
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    if (type === 'card') {
+      // Soft crystalline chime for project cards
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.085);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.045, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.15);
+    } else {
+      // Subtle crisp UI tick for buttons and links
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(680, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.04);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.024, now + 0.006);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.07);
+    }
+  }
+
+  const INTERACTIVE_SELECTOR = '.gallery-item, .btn-primary, .project-live-btn, .project-back-btn, .scroll-top-btn, .email-link, .reachout-link, .reachout-socials a, .mobile-tab-btn, .marquee-logo-img, .bg-music-toggle';
+
+  document.addEventListener('mouseover', (e) => {
+    const target = e.target && e.target.closest ? e.target.closest(INTERACTIVE_SELECTOR) : null;
+    if (!target) {
+      activeHoverEl = null;
+      return;
+    }
+    if (target === activeHoverEl) return;
+    activeHoverEl = target;
+
+    playTone(target.classList.contains('gallery-item') ? 'card' : 'ui');
+  }, { passive: true });
+}
+
+/**
+ * Gentle, non-distracting sparkle sound effect on interactive clicks
+ */
+function initClickSound() {
+  const clickAudio = document.getElementById('clickSoundAudio');
+  if (!clickAudio) return;
+
+  const CLICK_VOLUME = 0.12;
+  const FADE_DELAY_MS = 1050;
+  const FADE_DURATION_MS = 550;
+  let lastClickAt = 0;
+  let fadeTimeout = null;
+  let fadeInterval = null;
+
+  function clearTimers() {
+    if (fadeTimeout) {
+      clearTimeout(fadeTimeout);
+      fadeTimeout = null;
+    }
+    if (fadeInterval) {
+      clearInterval(fadeInterval);
+      fadeInterval = null;
+    }
+  }
+
+  function playClickSparkle() {
+    const now = performance.now();
+    if (now - lastClickAt < 220) return;
+    lastClickAt = now;
+
+    clearTimers();
+    clickAudio.pause();
+    clickAudio.currentTime = 0;
+    clickAudio.volume = CLICK_VOLUME;
+
+    const p = clickAudio.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {});
+    }
+
+    // Gently fade out the long echo tail so it stays crisp and non-distracting
+    fadeTimeout = setTimeout(() => {
+      const steps = 11;
+      const stepMs = Math.floor(FADE_DURATION_MS / steps);
+      let step = 0;
+      fadeInterval = setInterval(() => {
+        step++;
+        const nextVol = CLICK_VOLUME * Math.max(0, 1 - step / steps);
+        clickAudio.volume = nextVol;
+        if (step >= steps) {
+          clearInterval(fadeInterval);
+          fadeInterval = null;
+          clickAudio.pause();
+          clickAudio.currentTime = 0;
+        }
+      }, stepMs);
+    }, FADE_DELAY_MS);
+  }
+
+  const CLICK_SELECTOR = '.gallery-item, a, button, .marquee-logo-img';
+
+  document.addEventListener('click', (e) => {
+    const target = e.target && e.target.closest ? e.target.closest(CLICK_SELECTOR) : null;
+    if (!target) return;
+    playClickSparkle();
+  });
+}
+
+/**
+ * Soft, non-distracting Jingle Bells instrumental track loop
+ */
+function initBackgroundMusic() {
+  const audio = document.getElementById('bgMusicAudio');
+  const toggleBtn = document.getElementById('bgMusicToggle');
+  const labelEl = document.getElementById('bgMusicLabel');
+  if (!audio) return;
+
+  const LOW_VOLUME = 0.14;
+  audio.volume = LOW_VOLUME;
+  audio.loop = true;
+
+  let isPlaying = false;
+  let userMuted = false;
+
+  function updateToggleUI() {
+    if (!toggleBtn) return;
+    const isOn = !userMuted;
+    toggleBtn.classList.toggle('playing', isOn);
+    toggleBtn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+    if (labelEl) {
+      labelEl.textContent = isOn ? 'Jingle Bells · On' : 'Jingle Bells · Off';
+    }
+  }
+
+  function removeGestureListeners() {
+    window.removeEventListener('pointerdown', startOnGesture);
+    window.removeEventListener('keydown', startOnGesture);
+    window.removeEventListener('touchstart', startOnGesture);
+    window.removeEventListener('click', startOnGesture);
+  }
+
+  function startMusic() {
+    if (userMuted || document.hidden) return;
+    if (!audio.paused) {
+      isPlaying = true;
+      updateToggleUI();
+      removeGestureListeners();
+      return;
+    }
+    audio.volume = LOW_VOLUME;
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise.then(() => {
+        isPlaying = true;
+        updateToggleUI();
+        removeGestureListeners();
+      }).catch(() => {
+        isPlaying = false;
+        updateToggleUI();
+      });
+    } else {
+      isPlaying = !audio.paused;
+      updateToggleUI();
+    }
+  }
+
+  function stopMusic() {
+    audio.pause();
+    isPlaying = false;
+    updateToggleUI();
+  }
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!userMuted) {
+        userMuted = true;
+        stopMusic();
+      } else {
+        userMuted = false;
+        updateToggleUI();
+        startMusic();
+      }
+    });
+  }
+
+  function startOnGesture(e) {
+    if (toggleBtn && toggleBtn.contains(e.target)) return;
+    if (!userMuted) {
+      startMusic();
+    }
+  }
+
+  window.addEventListener('pointerdown', startOnGesture, { passive: true });
+  window.addEventListener('keydown', startOnGesture, { passive: true });
+  window.addEventListener('touchstart', startOnGesture, { passive: true });
+  window.addEventListener('click', startOnGesture, { passive: true });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && isPlaying) {
+      audio.pause();
+      isPlaying = false;
+    } else if (!document.hidden && !userMuted) {
+      startMusic();
+    }
+  });
+
+  startMusic();
+  updateToggleUI();
+}
 
 /**
  * Copy text to clipboard and trigger toast

@@ -50,7 +50,8 @@ body {
   overflow-y: auto;
   padding: 2.2rem 1.8rem;
   border-right: 1px solid var(--border-color);
-  background-color: var(--sidebar-bg);
+  background-color: transparent;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   scrollbar-width: none;
@@ -68,12 +69,32 @@ body {
   margin-bottom: 1.5rem;
 }
 
+.avatar-wrap {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+}
+
 .avatar {
   width: 50px;
   height: 50px;
   border-radius: 12px;
   object-fit: cover;
   border: none;
+  display: block;
+}
+
+.santa-hat {
+  position: absolute;
+  top: -17px;
+  left: 2px;
+  width: 44px;
+  height: 36px;
+  transform: rotate(-10deg);
+  pointer-events: none;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5));
+  z-index: 2;
 }
 
 .profile-info {
@@ -468,6 +489,7 @@ body {
 /* GALLERY ITEMS (STAINLESS & MINIMAL LIKE REFERENCE) */
 .gallery-item {
   position: relative;
+  z-index: 2;
   border-radius: var(--radius);
   overflow: hidden;
   background-color: var(--card-bg);
@@ -1119,11 +1141,13 @@ body {
 }
 
 .project-page-container {
+  position: relative;
+  z-index: 2;
   display: flex;
   width: 100%;
   height: 100vh;
   overflow: hidden;
-  background-color: #0c0c0e;
+  background-color: transparent;
 }
 
 /* LEFT SIDEBAR (PROJECT DETAILS & METADATA) */
@@ -1135,7 +1159,7 @@ body {
   overflow-y: auto;
   padding: 2.2rem 2rem 3rem 2rem;
   border-right: 1px solid #1e1e22;
-  background-color: #0c0c0e;
+  background-color: transparent;
   display: flex;
   flex-direction: column;
   scrollbar-width: none;
@@ -1370,7 +1394,7 @@ body {
   height: 100vh;
   overflow-y: auto;
   padding: 2.2rem 2.2rem 4rem 2.2rem;
-  background-color: #0c0c0e;
+  background-color: transparent;
   scrollbar-width: thin;
   scrollbar-color: #222225 #0c0c0e;
 }
@@ -1683,6 +1707,75 @@ body {
     color: #ffffff;
     font-weight: 600;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* ==========================================================================
+   AMBIENT SNOWFALL OVERLAY
+   ========================================================================== */
+.snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow-canvas {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   SUBTLE BACKGROUND MUSIC PILL
+   ========================================================================== */
+.bg-music-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 2150;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 9999px;
+  background: rgba(20, 20, 23, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #a1a1aa;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.bg-music-toggle:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+.bg-music-toggle.playing {
+  color: #f4f4f5;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.bg-music-toggle.playing .music-icon {
+  color: #ef4444;
+}
+
+@media (max-width: 640px) {
+  .bg-music-toggle {
+    bottom: 14px;
+    right: 14px;
+    padding: 0.36rem 0.72rem;
+    font-size: 0.72rem;
   }
 }
 

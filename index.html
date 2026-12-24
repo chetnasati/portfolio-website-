@@ -23,7 +23,30 @@
       
       <!-- PROFILE HEADER -->
       <div class="profile-header">
-        <img src="assets/images/avatar.jpg" alt="Chetna Sati" class="avatar">
+        <div class="avatar-wrap">
+          <img src="assets/images/avatar.jpg" alt="Chetna Sati" class="avatar">
+          <svg class="santa-hat" viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="santaRed" x1="12" y1="8" x2="48" y2="38" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ef4444"/>
+                <stop offset="60%" stop-color="#dc2626"/>
+                <stop offset="100%" stop-color="#991b1b"/>
+              </linearGradient>
+              <linearGradient id="santaFur" x1="8" y1="30" x2="54" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="100%" stop-color="#e2e8f0"/>
+              </linearGradient>
+            </defs>
+            <!-- Red Hat Body -->
+            <path d="M13 33C15 16 28 7 44 10C51 11.5 55 17 54 22C50 20 45 19 41 21C45 25 48 29 50 35L13 33Z" fill="url(#santaRed)"/>
+            <!-- Soft Highlight Fold -->
+            <path d="M19 29C22 18 31 12 43 13" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-linecap="round"/>
+            <!-- Fluffy Pom-Pom -->
+            <circle cx="53.5" cy="21" r="6" fill="url(#santaFur)"/>
+            <!-- White Fur Trim -->
+            <rect x="8" y="30" width="44" height="10.5" rx="5.25" transform="rotate(3 30 35)" fill="url(#santaFur)"/>
+          </svg>
+        </div>
         <div class="profile-info">
           <h1 class="profile-name">Chetna Sati</h1>
           <span class="profile-title">Graphic & Web Designer</span>
@@ -363,6 +386,21 @@
   <div class="toast" id="toast">
     <span id="toastMsg">Copied!</span>
   </div>
+
+  <!-- AMBIENT SNOWFALL OVERLAY -->
+  <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- SUBTLE BACKGROUND JINGLE BELLS MUSIC TOGGLE -->
+  <audio id="bgMusicAudio" src="assets/audio/jingle-bells.mp3" autoplay loop preload="auto"></audio>
+  <audio id="clickSoundAudio" src="assets/audio/click-sparkle.mp3" preload="auto"></audio>
+  <button type="button" id="bgMusicToggle" class="bg-music-toggle playing" aria-label="Toggle background Jingle Bells music" aria-pressed="true" title="Toggle Jingle Bells background music">
+    <svg class="music-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l12-2v13"/>
+      <circle cx="6" cy="18" r="3"/>
+      <circle cx="18" cy="16" r="3"/>
+    </svg>
+    <span class="music-label" id="bgMusicLabel">Jingle Bells · On</span>
+  </button>
 
   <script src="script.js"></script>
 </body>
