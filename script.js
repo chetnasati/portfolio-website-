@@ -326,6 +326,16 @@ document.addEventListener('DOMContentLoaded', () => {
               'assets/images/social-media/himalayas_06.jpg'
             ],
             aspectRatio: '1 / 1'
+          },
+          {
+            label: 'The Batter Stories — Christmas Menu',
+            carousel: [
+              'assets/images/social-media/batter_stories_01.jpg',
+              'assets/images/social-media/batter_stories_02.jpg',
+              'assets/images/social-media/batter_stories_03.jpg',
+              'assets/images/social-media/batter_stories_04.jpg'
+            ],
+            aspectRatio: '4 / 5'
           }
         ],
         col2: [
@@ -1069,8 +1079,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   initSnowfall();
-  initHoverSounds();
-  initClickSound();
   initBackgroundMusic();
 });
 
@@ -1264,177 +1272,6 @@ function initSnowfall() {
   window.addEventListener('resize', resize, { passive: true });
   resize();
   animationId = requestAnimationFrame(render);
-}
-
-/**
- * Shared Web Audio API context unlocked cleanly on first user interaction
- */
-const sharedAudioState = {
-  ctx: null,
-  unlocked: false
-};
-
-function getSharedAudioContext() {
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  if (!AudioCtx) return null;
-
-  if (!sharedAudioState.ctx) {
-    sharedAudioState.ctx = new AudioCtx();
-  }
-  if (sharedAudioState.ctx.state === 'suspended') {
-    sharedAudioState.ctx.resume().catch(() => {});
-  }
-  return sharedAudioState.ctx;
-}
-
-/**
- * Subtle Web Audio API hover sound effects for project cards and UI controls
- */
-function initHoverSounds() {
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  if (!AudioCtx) return;
-
-  let lastPlayedAt = 0;
-  let activeHoverEl = null;
-
-  // Unlock Web Audio cleanly on first user interaction
-  const unlock = () => {
-    const ctx = getSharedAudioContext();
-    if (ctx && ctx.state === 'running') {
-      sharedAudioState.unlocked = true;
-      window.removeEventListener('pointerdown', unlock);
-      window.removeEventListener('keydown', unlock);
-      window.removeEventListener('touchstart', unlock);
-    }
-  };
-  window.addEventListener('pointerdown', unlock, { passive: true });
-  window.addEventListener('keydown', unlock, { passive: true });
-  window.addEventListener('touchstart', unlock, { passive: true });
-
-  function playTone(type) {
-    const nowMs = performance.now();
-    if (nowMs - lastPlayedAt < 65) return;
-
-    const ctx = getSharedAudioContext();
-    if (!ctx || ctx.state !== 'running') return;
-    lastPlayedAt = nowMs;
-
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-
-    if (type === 'card') {
-      // Soft crystalline chime for project cards
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(523.25, now);
-      osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.085);
-
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(0.045, now + 0.012);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.15);
-    } else {
-      // Subtle crisp UI tick for buttons and links
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(680, now);
-      osc.frequency.exponentialRampToValueAtTime(880, now + 0.04);
-
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(0.024, now + 0.006);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.07);
-    }
-  }
-
-  const INTERACTIVE_SELECTOR = '.gallery-item, .btn-primary, .project-live-btn, .project-back-btn, .scroll-top-btn, .email-link, .reachout-link, .reachout-socials a, .mobile-tab-btn, .marquee-logo-img, .bg-music-toggle';
-
-  document.addEventListener('mouseover', (e) => {
-    const target = e.target && e.target.closest ? e.target.closest(INTERACTIVE_SELECTOR) : null;
-    if (!target) {
-      activeHoverEl = null;
-      return;
-    }
-    if (target === activeHoverEl) return;
-    activeHoverEl = target;
-
-    playTone(target.classList.contains('gallery-item') ? 'card' : 'ui');
-  }, { passive: true });
-}
-
-/**
- * Gentle, non-distracting sparkle sound effect on interactive clicks
- */
-function initClickSound() {
-  const clickAudio = document.getElementById('clickSoundAudio');
-  if (!clickAudio) return;
-
-  const CLICK_VOLUME = 0.12;
-  const FADE_DELAY_MS = 1050;
-  const FADE_DURATION_MS = 550;
-  let lastClickAt = 0;
-  let fadeTimeout = null;
-  let fadeInterval = null;
-
-  function clearTimers() {
-    if (fadeTimeout) {
-      clearTimeout(fadeTimeout);
-      fadeTimeout = null;
-    }
-    if (fadeInterval) {
-      clearInterval(fadeInterval);
-      fadeInterval = null;
-    }
-  }
-
-  function playClickSparkle() {
-    const now = performance.now();
-    if (now - lastClickAt < 220) return;
-    lastClickAt = now;
-
-    clearTimers();
-    clickAudio.pause();
-    clickAudio.currentTime = 0;
-    clickAudio.volume = CLICK_VOLUME;
-
-    const p = clickAudio.play();
-    if (p && typeof p.catch === 'function') {
-      p.catch(() => {});
-    }
-
-    // Gently fade out the long echo tail so it stays crisp and non-distracting
-    fadeTimeout = setTimeout(() => {
-      const steps = 11;
-      const stepMs = Math.floor(FADE_DURATION_MS / steps);
-      let step = 0;
-      fadeInterval = setInterval(() => {
-        step++;
-        const nextVol = CLICK_VOLUME * Math.max(0, 1 - step / steps);
-        clickAudio.volume = nextVol;
-        if (step >= steps) {
-          clearInterval(fadeInterval);
-          fadeInterval = null;
-          clickAudio.pause();
-          clickAudio.currentTime = 0;
-        }
-      }, stepMs);
-    }, FADE_DELAY_MS);
-  }
-
-  const CLICK_SELECTOR = '.gallery-item, a, button, .marquee-logo-img';
-
-  document.addEventListener('click', (e) => {
-    const target = e.target && e.target.closest ? e.target.closest(CLICK_SELECTOR) : null;
-    if (!target) return;
-    playClickSparkle();
-  });
 }
 
 /**
