@@ -112,6 +112,347 @@ document.addEventListener('DOMContentLoaded', () => {
           'assets/images/mojo/mojo_11.webp'
         ]
       }
+    },
+    p10: {
+      title: 'Noir & Olive',
+      subtitle: 'Designed a cohesive packaging suite and editorial tasting menu for Noir & Olive.',
+      year: '2026',
+      scope: 'Brand Packaging & Menu Design',
+      client: 'Noir & Olive',
+      duration: '2 weeks',
+      summary: 'Comprehensive brand packaging system, outdoor launch signage, and Exclusive Media Preview menu crafted for Noir & Olive — spanning takeaway boxes, carry bags, coffee cup labels, cutlery kits, stickers, mug and coaster gift sets, tray mats, and print collateral unified by warm terracotta texture and gold botanical detailing.',
+      challenge: 'Keeping visual identity consistent across varied structural formats — from tall takeaway envelopes and slender sandwich boxes to square cake boxes, mugs, coasters, and a four-course portrait tasting menu.',
+      solution: 'Built a modular design system around the signature olive-branch arch crest, pairing refined serif typography, subtle tonal foliage accents, and fine gold framing across tactile terracotta stock.',
+      email: 'chetnasati7@gmail.com',
+      phone: '+91 9870638241',
+      images: {
+        col1: [
+          'assets/images/noir-and-olive/preview_invite.jpg',
+          'assets/images/noir-and-olive/mug_with_coaster.png',
+          'assets/images/noir-and-olive/cake_box.png',
+          'assets/images/noir-and-olive/wall_poster.jpg',
+          'assets/images/noir-and-olive/carry_bag_box.webp',
+          'assets/images/noir-and-olive/pizza_box.png',
+          'assets/images/menu/noir_olive_logo.jpg',
+          'assets/images/noir-and-olive/gourmet_box.png',
+          'assets/images/noir-and-olive/sandwich.webp',
+          'assets/images/menu/menu_plate.jpg',
+          'assets/images/noir-and-olive/billboard_cropped.jpg'
+        ],
+        col2: [
+          {
+            background: 'assets/images/noir-and-olive/social_bg_chef.jpg',
+            stack: [
+              'assets/images/noir-and-olive/carousel_01.jpg',
+              'assets/images/noir-and-olive/carousel_02.jpg',
+              'assets/images/noir-and-olive/carousel_03.jpg',
+              'assets/images/noir-and-olive/carousel_04.jpg'
+            ],
+            interval: 500,
+            aspectRatio: '3 / 4'
+          },
+          'assets/images/noir-and-olive/takeaway_envelope.png',
+          'assets/images/noir-and-olive/menu_soup_spread.jpg',
+          'assets/images/noir-and-olive/tray_mat.jpg',
+          'assets/images/noir-and-olive/menu_held.jpg',
+          'assets/images/noir-and-olive/cutlery_box.png',
+          'assets/images/noir-and-olive/coffee_cup_label.png',
+          'assets/images/noir-and-olive/sandwich_box.png',
+          'assets/images/noir-and-olive/meal_box.png',
+          'assets/images/noir-and-olive/sticker.png',
+          'assets/images/noir-and-olive/burger_box.png'
+        ]
+      }
+    },
+    p11: {
+      title: 'One Plate Wonder',
+      subtitle: 'Designed an integrated packaging suite and in-hotel dining campaign for Fortune’s curated single-box meal service.',
+      year: '2026',
+      scope: 'Brand Campaign & Packaging',
+      client: 'Fortune Hotels (ITC)',
+      duration: '2 weeks',
+      summary: 'End-to-end visual campaign and takeaway packaging system for One Plate Wonder by Fortune — spanning kraft and royal-blue carry bags, wooden cutlery pouches, QR promo banners, table tents, lobby standees, framed wall posters, and social media creatives tailored for busy business travelers.',
+      challenge: 'Communicating Fortune’s hospitality quality in a quick-service grab-and-go meal format while keeping every touchpoint—from lobby signage to takeaway sleeves—cohesive and immediately recognizable.',
+      solution: 'Paired a bold hand-brushed wordmark and cutlery icon with deep navy and kraft paper contrast, clear sustainability badges, and consistent QR ordering callouts across digital, print, and physical packaging.',
+      email: 'chetnasati7@gmail.com',
+      phone: '+91 9870638241',
+      images: {
+        col1: [
+          'assets/images/one-plate-wonder/wall_poster.jpg',
+          'assets/images/one-plate-wonder/social_room.jpg',
+          'assets/images/one-plate-wonder/takeaway_bag.jpg',
+          'assets/images/one-plate-wonder/social_schedule.jpg'
+        ],
+        col2: [
+          'assets/images/one-plate-wonder/cutlery_pouch.jpg',
+          'assets/images/one-plate-wonder/standee.jpg',
+          'assets/images/one-plate-wonder/coupon_banner.jpg',
+          'assets/images/one-plate-wonder/table_tent.jpg'
+        ]
+      }
+    },
+    p12: {
+      title: 'Analytics',
+      subtitle: 'Designed the launch campaign, UI showcase graphics, and animated teaser for Songdew’s Pro Artists Analytics dashboard.',
+      year: '2025',
+      scope: 'Campaign, UI/UX & Motion',
+      client: 'Songdew',
+      duration: '2 weeks',
+      summary: 'Cohesive product launch campaign for Songdew’s Pro Artists Analytics dashboard — featuring an animated teaser GIF, laptop and browser UI showcases, 3D data visualizations, and social launch creatives.',
+      challenge: 'Translating multi-platform streaming metrics, time-range filters, and store breakdowns into bold, scroll-stopping social visuals that feel exciting to independent musicians.',
+      solution: 'Paired Songdew’s electric royal-blue identity with crisp white UI mockups, 3D icons and charts, yellow Pro callout accents, and bold condensed headlines across static and motion assets.',
+      email: 'chetnasati7@gmail.com',
+      phone: '+91 9870638241',
+      liveLink: 'https://www.behance.net/gallery/232939515/Analytics',
+      images: {
+        col1: [
+          'assets/images/analytics/analytics_01.gif',
+          'assets/images/analytics/analytics_03.webp',
+          'assets/images/analytics/analytics_06.webp',
+          'assets/images/analytics/analytics_08.webp'
+        ],
+        col2: [
+          'assets/images/analytics/analytics_02.webp',
+          'assets/images/analytics/analytics_05.webp',
+          'assets/images/analytics/analytics_07.webp',
+          'assets/images/analytics/analytics_09.webp'
+        ],
+        fullWidth: [
+          'assets/images/analytics/analytics_04.webp'
+        ]
+      }
+    },
+    p13: {
+      title: 'Trade Show event',
+      subtitle: 'Designed a complete trade show booth identity, print collateral, and pre-event social campaign for Adventures Overland.',
+      year: '2026',
+      scope: 'Booth & Event Branding',
+      client: 'Adventures Overland',
+      duration: '3 weeks',
+      summary: 'Designed a complete trade show booth for Adventures Overland, positioning the brand as a premium guided driving expedition company across the LA Travel & Adventure Show — covering the backdrop, world-map tablecloth, postcards, business cards, brochures, upcoming-trip calendar, and pre-event social creatives.',
+      challenge: 'Creating a cohesive, attention-grabbing exhibition presence that communicates the spirit of overland expeditions and supercar drives consistently across large-format signage, handheld print, and social media.',
+      solution: 'Anchored the booth around bold desert red-rock imagery, a custom dotted world-map orange tablecloth with expedition pins, QR-driven lead collateral, an animated brochure showcase, and matching pre-event posts.',
+      email: 'chetnasati7@gmail.com',
+      phone: '+91 9870638241',
+      liveLink: 'https://www.behance.net/gallery/255159229/Trade-Show-event',
+      images: {
+        col1: [
+          'assets/images/trade-show/booth_01.webp',
+          'assets/images/trade-show/tablecloth.webp',
+          'assets/images/trade-show/brochure_anim.gif',
+          'assets/images/trade-show/social_01.webp',
+          'assets/images/trade-show/social_03.webp'
+        ],
+        col2: [
+          'assets/images/trade-show/backdrop.webp',
+          'assets/images/trade-show/booth_full.webp',
+          'assets/images/trade-show/collateral.webp',
+          'assets/images/trade-show/social_02.webp',
+          'assets/images/trade-show/social_04.webp'
+        ]
+      }
+    },
+    p14: {
+      title: 'Social Media',
+      subtitle: 'Designed swipeable Instagram-style carousel posts crafted to drive engagement and storytelling across travel and lifestyle brands.',
+      year: '2026',
+      scope: 'Social Media Design',
+      client: 'Adventures Overland, Zomato, Songdew & Trezi',
+      duration: '1 week',
+      summary: 'Interactive social media carousel series across travel, consumer, music, and AR tech brands — including Adventures Overland destination carousels, Zomato Sustainability Goals, Songdew carousels, Trezi AR showcase, and single editorial posts.',
+      challenge: 'Structuring destination insights across multi-slide portrait carousels so each frame feels cohesive while encouraging viewers to keep swiping to the end.',
+      solution: 'Paired atmospheric destination photography and silent looping video clips with editorial card overlays, clean typographic pacing, and interactive bottom-dot carousels with left/right navigation and swipe support.',
+      email: 'chetnasati7@gmail.com',
+      phone: '+91 9870638241',
+      images: {
+        col1: [
+          {
+            label: 'Iceland',
+            carousel: [
+              'assets/images/social-media/iceland_01.png',
+              'assets/images/social-media/iceland_02.png',
+              'assets/images/social-media/iceland_03.png',
+              'assets/images/social-media/iceland_04.png',
+              'assets/images/social-media/iceland_05.png'
+            ],
+            aspectRatio: '4 / 5'
+          },
+          'assets/images/social-media/shilpi_ring.jpg',
+          {
+            label: 'Costa Rica',
+            carousel: [
+              'assets/images/social-media/costa_rica_01.png',
+              'assets/images/social-media/costa_rica_02.png',
+              'assets/images/social-media/costa_rica_03.png',
+              'assets/images/social-media/costa_rica_04.png',
+              'assets/images/social-media/costa_rica_05.png',
+              'assets/images/social-media/costa_rica_06.png',
+              'assets/images/social-media/costa_rica_07.png',
+              'assets/images/social-media/costa_rica_08.png'
+            ],
+            aspectRatio: '4 / 5'
+          },
+          {
+            label: 'Trezi — AR Showroom',
+            carousel: [
+              'assets/images/social-media/trezi_01.jpg',
+              'assets/images/social-media/trezi_02.jpg',
+              'assets/images/social-media/trezi_03.jpg',
+              'assets/images/social-media/trezi_04.jpg'
+            ],
+            aspectRatio: '1 / 1'
+          },
+          {
+            label: 'Songdew — Arya Salvi',
+            carousel: [
+              'assets/images/social-media/songdew_arya_01.jpg',
+              'assets/images/social-media/songdew_arya_02.jpg',
+              'assets/images/social-media/songdew_arya_03.jpg',
+              'assets/images/social-media/songdew_arya_04.jpg',
+              'assets/images/social-media/songdew_arya_05.jpg',
+              'assets/images/social-media/songdew_arya_06.jpg',
+              'assets/images/social-media/songdew_arya_07.jpg'
+            ],
+            aspectRatio: '4 / 5'
+          },
+          {
+            label: 'Indian Himalayas — 13 Nights / 14 Days',
+            carousel: [
+              'assets/images/social-media/himalayas_01.jpg',
+              'assets/images/social-media/himalayas_02.jpg',
+              'assets/images/social-media/himalayas_03.jpg',
+              'assets/images/social-media/himalayas_04.jpg',
+              'assets/images/social-media/himalayas_05.jpg',
+              'assets/images/social-media/himalayas_06.jpg'
+            ],
+            aspectRatio: '1 / 1'
+          }
+        ],
+        col2: [
+          {
+            label: 'Zomato — New Sustainability Goals',
+            className: 'zomato-muted',
+            carousel: [
+              'assets/images/social-media/zomato_01.png',
+              'assets/images/social-media/zomato_02.png',
+              'assets/images/social-media/zomato_03.png',
+              'assets/images/social-media/zomato_04.png',
+              'assets/images/social-media/zomato_05.png',
+              'assets/images/social-media/zomato_06.png',
+              'assets/images/social-media/zomato_07.png',
+              'assets/images/social-media/zomato_08.png',
+              'assets/images/social-media/zomato_09.png'
+            ],
+            aspectRatio: '1 / 1'
+          },
+          {
+            label: 'Drive Iceland — 7 Nights / 8 Days',
+            carousel: [
+              'assets/images/social-media/iceland2_01.jpg',
+              'assets/images/social-media/iceland2_02.jpg',
+              'assets/images/social-media/iceland2_03.jpg',
+              'assets/images/social-media/iceland2_04.jpg',
+              'assets/images/social-media/iceland2_05.jpg',
+              'assets/images/social-media/iceland2_06.jpg'
+            ],
+            aspectRatio: '1 / 1'
+          },
+          'assets/images/social-media/hampi_post.jpg',
+          'assets/images/social-media/pedalstart_webinar.jpg',
+          {
+            label: 'Adventures Overland — Brand Carousel',
+            carousel: [
+              'assets/images/social-media/brand_01.jpg',
+              'assets/images/social-media/brand_02.jpg',
+              'assets/images/social-media/brand_03.jpg',
+              'assets/images/social-media/brand_04.jpg',
+              'assets/images/social-media/brand_05.jpg',
+              'assets/images/social-media/brand_06.jpg',
+              'assets/images/social-media/brand_07.jpg',
+              'assets/images/social-media/brand_08.jpg'
+            ],
+            aspectRatio: '1 / 1'
+          },
+          {
+            label: 'Morocco',
+            carousel: [
+              'assets/images/social-media/morocco_01.png',
+              'assets/images/social-media/morocco_02.png',
+              'assets/images/social-media/morocco_03.png',
+              'assets/images/social-media/morocco_04.png',
+              'assets/images/social-media/morocco_05.png',
+              'assets/images/social-media/morocco_06.png',
+              'assets/images/social-media/morocco_07.png',
+              'assets/images/social-media/morocco_08.png',
+              'assets/images/social-media/morocco_09.png',
+              'assets/images/social-media/morocco_10.png',
+              'assets/images/social-media/morocco_11.png',
+              'assets/images/social-media/morocco_12.png',
+              'assets/images/social-media/morocco_13.png',
+              'assets/images/social-media/morocco_14.png'
+            ],
+            aspectRatio: '4 / 5'
+          },
+          'assets/images/social-media/iceland_post_01.jpg'
+        ],
+        col3: [
+          {
+            label: 'Costa Rica — 6 Nights, 7 Days',
+            carousel: [
+              'assets/images/social-media/cr3_01.mp4',
+              'assets/images/social-media/cr3_02.mp4',
+              'assets/images/social-media/cr3_03.png',
+              'assets/images/social-media/cr3_04.png',
+              'assets/images/social-media/cr3_05.mp4',
+              'assets/images/social-media/cr3_06.mp4'
+            ],
+            aspectRatio: '4 / 5'
+          },
+          {
+            label: 'Trezi — Take Metaverse to Your Clients',
+            carousel: [
+              'assets/images/social-media/trezi_meta_01.jpg',
+              'assets/images/social-media/trezi_meta_02.jpg',
+              'assets/images/social-media/trezi_meta_03.jpg',
+              'assets/images/social-media/trezi_meta_04.jpg',
+              'assets/images/social-media/trezi_meta_05.jpg'
+            ],
+            aspectRatio: '1 / 1'
+          },
+          {
+            label: 'Extraordinary Experience',
+            carousel: [
+              'assets/images/social-media/experience_01.png',
+              'assets/images/social-media/experience_02.png',
+              'assets/images/social-media/experience_03.png',
+              'assets/images/social-media/experience_04.png',
+              'assets/images/social-media/experience_05.png',
+              'assets/images/social-media/experience_06.png',
+              'assets/images/social-media/experience_07.png',
+              'assets/images/social-media/experience_08.png',
+              'assets/images/social-media/experience_09.png',
+              'assets/images/social-media/experience_10.png',
+              'assets/images/social-media/experience_11.png',
+              'assets/images/social-media/experience_12.png',
+              'assets/images/social-media/experience_13.png',
+              'assets/images/social-media/experience_14.png'
+            ],
+            aspectRatio: '4 / 5'
+          },
+          'assets/images/social-media/iceland_post_02.jpg',
+          {
+            label: 'Songdew — Important Update for Artists',
+            carousel: [
+              'assets/images/social-media/songdew_update_01.jpg',
+              'assets/images/social-media/songdew_update_02.jpg',
+              'assets/images/social-media/songdew_update_03.jpg',
+              'assets/images/social-media/songdew_update_04.jpg'
+            ],
+            aspectRatio: '4 / 5'
+          },
+          'assets/images/social-media/trezi_christmas.jpg'
+        ]
+      }
     }
   };
 
@@ -137,6 +478,262 @@ document.addEventListener('DOMContentLoaded', () => {
   const projectViewMoreText = document.getElementById('projectViewMoreText');
   const projectExtraInfo = document.getElementById('projectExtraInfo');
   let embedResizeObserver = null;
+  let activeSlideshowIntervals = [];
+
+  function clearSlideshows() {
+    activeSlideshowIntervals.forEach(id => clearInterval(id));
+    activeSlideshowIntervals = [];
+    if (projectMediaGrid) {
+      projectMediaGrid.querySelectorAll('video').forEach(video => {
+        video.pause();
+      });
+    }
+  }
+
+  function createMediaCard(item, altText, classes = ['project-media-card']) {
+    const card = document.createElement('div');
+    if (item && typeof item === 'object' && Array.isArray(item.carousel) && item.carousel.length) {
+      const extraClass = item.className ? [item.className] : [];
+      card.className = [...classes, 'project-media-carousel', ...extraClass].join(' ');
+      if (item.aspectRatio) {
+        card.style.aspectRatio = item.aspectRatio;
+      }
+
+      const track = document.createElement('div');
+      track.className = 'carousel-track';
+      const slideLabel = item.label || altText;
+      const slideEls = item.carousel.map((src, i) => {
+        const isVideo = /\.(mp4|webm|mov)$/i.test(src);
+        if (isVideo) {
+          const video = document.createElement('video');
+          video.src = src;
+          video.muted = true;
+          video.defaultMuted = true;
+          video.setAttribute('muted', '');
+          video.volume = 0;
+          video.loop = true;
+          video.setAttribute('loop', '');
+          video.playsInline = true;
+          video.setAttribute('playsinline', '');
+          video.preload = i === 0 ? 'auto' : 'metadata';
+          video.setAttribute('aria-label', `${slideLabel} — Slide ${i + 1}`);
+          video.className = 'carousel-slide-media carousel-slide-video';
+          video.draggable = false;
+          if (i === 0) {
+            video.autoplay = true;
+            video.setAttribute('autoplay', '');
+          }
+          // Keep audio permanently silenced even if toggled externally
+          video.addEventListener('volumechange', () => {
+            if (!video.muted || video.volume !== 0) {
+              video.muted = true;
+              video.volume = 0;
+            }
+          });
+          track.appendChild(video);
+          return video;
+        }
+
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = `${slideLabel} — Slide ${i + 1}`;
+        img.loading = i === 0 ? 'eager' : 'lazy';
+        img.draggable = false;
+        img.className = 'carousel-slide-media carousel-slide-img';
+        track.appendChild(img);
+        return img;
+      });
+      card.appendChild(track);
+
+      const total = item.carousel.length;
+      let index = 0;
+
+      const prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.className = 'carousel-nav-btn carousel-prev';
+      prevBtn.setAttribute('aria-label', 'Previous slide');
+      prevBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>';
+
+      const nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'carousel-nav-btn carousel-next';
+      nextBtn.setAttribute('aria-label', 'Next slide');
+      nextBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>';
+
+      const scrim = document.createElement('div');
+      scrim.className = 'carousel-bottom-scrim';
+      scrim.setAttribute('aria-hidden', 'true');
+
+      const dotsWrap = document.createElement('div');
+      dotsWrap.className = 'carousel-dots';
+      dotsWrap.setAttribute('role', 'tablist');
+      dotsWrap.setAttribute('aria-label', 'Carousel pagination');
+
+      const dotBtns = item.carousel.map((_, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = i === 0 ? 'carousel-dot active' : 'carousel-dot';
+        dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+        dot.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+        dot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          goToSlide(i);
+        });
+        dotsWrap.appendChild(dot);
+        return dot;
+      });
+
+      function updateUI() {
+        track.style.transform = `translateX(-${index * 100}%)`;
+        slideEls.forEach((el, i) => {
+          if (el.tagName === 'VIDEO') {
+            if (i === index) {
+              el.muted = true;
+              el.volume = 0;
+              el.play().catch(() => {});
+            } else {
+              el.pause();
+            }
+          }
+        });
+        dotBtns.forEach((dot, i) => {
+          const isActive = i === index;
+          dot.classList.toggle('active', isActive);
+          dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+        const activeDot = dotBtns[index];
+        if (activeDot && dotsWrap.scrollWidth > dotsWrap.clientWidth) {
+          const targetLeft = activeDot.offsetLeft - (dotsWrap.clientWidth / 2) + (activeDot.offsetWidth / 2);
+          dotsWrap.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+        }
+        prevBtn.hidden = index === 0;
+        nextBtn.hidden = index === total - 1;
+      }
+
+      function goToSlide(nextIdx) {
+        index = Math.max(0, Math.min(total - 1, nextIdx));
+        updateUI();
+      }
+
+      prevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        goToSlide(index - 1);
+      });
+      nextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        goToSlide(index + 1);
+      });
+
+      // Swipe / drag support
+      let startX = null;
+      card.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        startX = e.clientX;
+      });
+      card.addEventListener('pointerup', (e) => {
+        if (startX === null) return;
+        const dx = e.clientX - startX;
+        startX = null;
+        if (Math.abs(dx) > 40) {
+          goToSlide(dx < 0 ? index + 1 : index - 1);
+        }
+      });
+      card.addEventListener('pointercancel', () => {
+        startX = null;
+      });
+
+      if (total > 1) {
+        card.appendChild(prevBtn);
+        card.appendChild(nextBtn);
+        card.appendChild(scrim);
+        card.appendChild(dotsWrap);
+        updateUI();
+      }
+      return card;
+    }
+
+    if (item && typeof item === 'object' && Array.isArray(item.stack) && item.stack.length) {
+      card.className = [...classes, 'project-media-stack'].join(' ');
+      if (item.aspectRatio) {
+        card.style.aspectRatio = item.aspectRatio;
+      }
+
+      if (item.background) {
+        const bgImg = document.createElement('img');
+        bgImg.src = item.background;
+        bgImg.alt = altText;
+        bgImg.loading = 'eager';
+        bgImg.className = 'stack-bg-img';
+        card.appendChild(bgImg);
+
+        const scrim = document.createElement('div');
+        scrim.className = 'stack-bg-scrim';
+        scrim.setAttribute('aria-hidden', 'true');
+        card.appendChild(scrim);
+      }
+
+      const stage = document.createElement('div');
+      stage.className = 'stack-stage';
+
+      const stackEls = item.stack.map((src, i) => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = altText;
+        img.loading = 'eager';
+        img.className = i === 0 ? 'stack-item-img is-visible' : 'stack-item-img';
+        stage.appendChild(img);
+        return img;
+      });
+      card.appendChild(stage);
+
+      if (stackEls.length > 1) {
+        let current = 0;
+        const intervalMs = typeof item.interval === 'number' ? item.interval : 500;
+        const timerId = setInterval(() => {
+          stackEls[current].classList.remove('is-visible');
+          current = (current + 1) % stackEls.length;
+          stackEls[current].classList.add('is-visible');
+        }, intervalMs);
+        activeSlideshowIntervals.push(timerId);
+      }
+      return card;
+    }
+
+    if (item && typeof item === 'object' && Array.isArray(item.slides) && item.slides.length) {
+      card.className = [...classes, 'project-media-slideshow'].join(' ');
+      if (item.aspectRatio) {
+        card.style.aspectRatio = item.aspectRatio;
+      }
+      const slideEls = item.slides.map((src, i) => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = altText;
+        img.loading = 'eager';
+        img.className = i === 0 ? 'slide-img active' : 'slide-img';
+        card.appendChild(img);
+        return img;
+      });
+      if (slideEls.length > 1) {
+        let current = 0;
+        const intervalMs = typeof item.interval === 'number' ? item.interval : 500;
+        const timerId = setInterval(() => {
+          slideEls[current].classList.remove('active');
+          current = (current + 1) % slideEls.length;
+          slideEls[current].classList.add('active');
+        }, intervalMs);
+        activeSlideshowIntervals.push(timerId);
+      }
+      return card;
+    }
+
+    card.className = classes.join(' ');
+    const img = document.createElement('img');
+    img.src = item;
+    img.alt = altText;
+    img.loading = 'lazy';
+    card.appendChild(img);
+    return card;
+  }
 
   /**
    * Open Full Project Page View
@@ -174,6 +771,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Render Single Scrollable Live Showcase Card or Staggered 2-Column Media Grid
+    clearSlideshows();
     if (embedResizeObserver) {
       embedResizeObserver.disconnect();
       embedResizeObserver = null;
@@ -184,6 +782,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (data.embedUrl) {
         projectMediaGrid.classList.add('single-card-mode');
+        projectMediaGrid.classList.remove('three-col-mode');
 
         const singleCard = document.createElement('div');
         singleCard.className = 'project-single-card macbook-stage';
@@ -241,12 +840,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       } else if (data.images) {
         projectMediaGrid.classList.remove('single-card-mode');
+        const hasCol3 = Array.isArray(data.images.col3) && data.images.col3.length > 0;
+        projectMediaGrid.classList.toggle('three-col-mode', hasCol3);
 
         // Column 1
         const col1Div = document.createElement('div');
         col1Div.className = 'project-media-col';
-        data.images.col1.forEach((imgSrc, index) => {
-          const card = document.createElement('div');
+        data.images.col1.forEach((item, index) => {
           const classes = ['project-media-card'];
           if (index === 0 && projectId === 'p7') {
             classes.push('project-media-lead');
@@ -258,33 +858,45 @@ document.addEventListener('DOMContentLoaded', () => {
           if (projectId === 'p9') {
             classes.push('project-media-white');
           }
-          card.className = classes.join(' ');
-          const img = document.createElement('img');
-          img.src = imgSrc;
-          img.alt = data.title;
-          img.loading = 'lazy';
-          card.appendChild(img);
-          col1Div.appendChild(card);
+          col1Div.appendChild(createMediaCard(item, data.title, classes));
         });
 
         // Column 2
         const col2Div = document.createElement('div');
         col2Div.className = 'project-media-col';
-        data.images.col2.forEach(imgSrc => {
-          const card = document.createElement('div');
-          card.className = projectId === 'p9'
-            ? 'project-media-card project-media-white'
-            : 'project-media-card';
-          const img = document.createElement('img');
-          img.src = imgSrc;
-          img.alt = data.title;
-          img.loading = 'lazy';
-          card.appendChild(img);
-          col2Div.appendChild(card);
+        data.images.col2.forEach(item => {
+          const classes = projectId === 'p9'
+            ? ['project-media-card', 'project-media-white']
+            : ['project-media-card'];
+          col2Div.appendChild(createMediaCard(item, data.title, classes));
         });
 
         projectMediaGrid.appendChild(col1Div);
         projectMediaGrid.appendChild(col2Div);
+
+        // Optional Column 3 (Instagram-style 3-up grid)
+        if (hasCol3) {
+          const col3Div = document.createElement('div');
+          col3Div.className = 'project-media-col';
+          data.images.col3.forEach(item => {
+            col3Div.appendChild(createMediaCard(item, data.title, ['project-media-card']));
+          });
+          projectMediaGrid.appendChild(col3Div);
+        }
+
+        // Optional full-width cards placed at the bottom across both columns
+        if (Array.isArray(data.images.fullWidth) && data.images.fullWidth.length) {
+          data.images.fullWidth.forEach(imgSrc => {
+            const card = document.createElement('div');
+            card.className = 'project-media-card project-media-full';
+            const img = document.createElement('img');
+            img.src = imgSrc;
+            img.alt = data.title;
+            img.loading = 'lazy';
+            card.appendChild(img);
+            projectMediaGrid.appendChild(card);
+          });
+        }
       }
     }
 
@@ -335,6 +947,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Unload embedded live preview after close transition so video stops cleanly
     setTimeout(() => {
       if (projectPageOverlay && !projectPageOverlay.classList.contains('active')) {
+        clearSlideshows();
         const snowCanvasEl = document.getElementById('snowCanvas');
         if (snowCanvasEl && snowCanvasEl.parentElement === projectPageOverlay) {
           document.body.appendChild(snowCanvasEl);
