@@ -171,7 +171,7 @@ document.addEventListener('DOMContentLoaded', () => {
       scope: 'Brand Campaign & Packaging',
       client: 'Fortune Hotels (ITC)',
       duration: '2 weeks',
-      summary: 'End-to-end visual campaign and takeaway packaging system for One Plate Wonder by Fortune — spanning kraft and royal-blue carry bags, wooden cutlery pouches, QR promo banners, table tents, lobby standees, framed wall posters, and social media creatives tailored for busy business travelers.',
+      summary: 'End-to-end visual campaign and takeaway packaging system for One Plate Wonder by Fortune — spanning kraft and royal-blue carry bags, wooden cutlery pouches, QR promo banners, mobile email campaigns, table tents, lobby standees, framed wall posters, and social media creatives tailored for busy business travelers.',
       challenge: 'Communicating Fortune’s hospitality quality in a quick-service grab-and-go meal format while keeping every touchpoint—from lobby signage to takeaway sleeves—cohesive and immediately recognizable.',
       solution: 'Paired a bold hand-brushed wordmark and cutlery icon with deep navy and kraft paper contrast, clear sustainability badges, and consistent QR ordering callouts across digital, print, and physical packaging.',
       email: 'chetnasati7@gmail.com',
@@ -187,7 +187,8 @@ document.addEventListener('DOMContentLoaded', () => {
           'assets/images/one-plate-wonder/cutlery_pouch.jpg',
           'assets/images/one-plate-wonder/standee.jpg',
           'assets/images/one-plate-wonder/coupon_banner.jpg',
-          'assets/images/one-plate-wonder/table_tent.jpg'
+          'assets/images/one-plate-wonder/table_tent.jpg',
+          'assets/images/one-plate-wonder/mobile_campaign.jpg'
         ]
       }
     },
@@ -1003,6 +1004,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const galleryItems = document.querySelectorAll('.gallery-item');
   galleryItems.forEach(item => {
     item.addEventListener('click', () => {
+      if (item.tagName === 'A' && item.getAttribute('href')) {
+        return;
+      }
       const projectId = item.getAttribute('data-project');
       if (projectId) {
         openProjectPage(projectId);

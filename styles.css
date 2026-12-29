@@ -250,6 +250,10 @@ body {
   height: 46px;
 }
 
+.marquee-logo-img.fortune-logo {
+  height: 28px;
+}
+
 .marquee-logo-img:hover {
   opacity: 1;
   transform: scale(1.06);
@@ -504,6 +508,9 @@ body {
 
 /* GALLERY ITEMS (STAINLESS & MINIMAL LIKE REFERENCE) */
 .gallery-item {
+  display: block;
+  text-decoration: none;
+  color: inherit;
   position: relative;
   z-index: 2;
   border-radius: var(--radius);
