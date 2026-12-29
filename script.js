@@ -463,6 +463,30 @@ document.addEventListener('DOMContentLoaded', () => {
           'assets/images/social-media/trezi_christmas.jpg'
         ]
       }
+    },
+    p15: {
+      title: 'Hoarding',
+      subtitle: 'Designed large-format outdoor billboards, street hoardings, and metro transit displays for Fortune Hotels properties.',
+      year: '2026',
+      scope: 'Outdoor & OOH Advertising',
+      client: 'Fortune Hotels (ITC)',
+      duration: '2 weeks',
+      summary: 'Out-of-home campaign suite for Fortune Select Greater Noida, Fortune Hosur, and Fortune Park Sishmo Bhubaneswar — translating hotel launches and signature dining experiences like Noir & Olive into high-impact highway billboards, street-level hoardings, and backlit metro panels.',
+      challenge: 'Maintaining crisp legibility, reservation callouts, and hospitality warmth for commuters moving past billboards and transit corridors at varying viewing distances.',
+      solution: 'Structured each hoarding around high-contrast typographic hierarchy, arch-framed food and architectural photography, and distinct property palettes tailored to each city and site format.',
+      email: 'chetnasati7@gmail.com',
+      phone: '+91 9870638241',
+      images: {
+        col1: [
+          'assets/images/hoarding/hoarding_highway.jpg',
+          'assets/images/hoarding/hoarding_lobby.jpg',
+          'assets/images/hoarding/hoarding_shelter.jpg'
+        ],
+        col2: [
+          'assets/images/hoarding/hoarding_noir_olive.jpg',
+          'assets/images/hoarding/hoarding_metro.jpg'
+        ]
+      }
     }
   };
 

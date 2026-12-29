@@ -580,6 +580,10 @@ body {
   aspect-ratio: 4 / 5;
 }
 
+.hoarding-card .img-container {
+  aspect-ratio: 16 / 9;
+}
+
 .menu-card img {
   object-position: center 42%;
 }
@@ -591,7 +595,8 @@ body {
 .opw-card img,
 .analytics-card img,
 .tradeshow-card img,
-.social-card img {
+.social-card img,
+.hoarding-card img {
   filter: grayscale(100%);
   -webkit-filter: grayscale(100%);
   transition: filter 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
@@ -612,7 +617,9 @@ body {
 .tradeshow-card:hover img,
 .tradeshow-card:focus-within img,
 .social-card:hover img,
-.social-card:focus-within img {
+.social-card:focus-within img,
+.hoarding-card:hover img,
+.hoarding-card:focus-within img {
   filter: grayscale(0%);
   -webkit-filter: grayscale(0%);
 }
@@ -624,7 +631,8 @@ body {
 .opw-card .item-overlay,
 .analytics-card .item-overlay,
 .tradeshow-card .item-overlay,
-.social-card .item-overlay {
+.social-card .item-overlay,
+.hoarding-card .item-overlay {
   background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.25) 60%, transparent 100%);
 }
 
